@@ -64,10 +64,9 @@ test("written help wins, and More appears only when the documentation adds somet
   assert.equal(hasMoreDoc({ key: "x", doc: "" }), false);
 });
 
-test("an unset switch says which way it points; other unset values say only where they come from", () => {
-  assert.equal(sourceWord({ kind: "switch", value: "true" }), "default, on");
-  assert.equal(sourceWord({ kind: "switch", value: "false" }), "default, off");
-  assert.equal(sourceWord({ kind: "switch", value: "" }), "default, off");
+test("an unset value says only where it comes from, switches included", () => {
+  assert.equal(sourceWord({ kind: "switch", value: "true" }), "default");
+  assert.equal(sourceWord({ kind: "switch", value: "false" }), "default");
   assert.equal(sourceWord({ kind: "segmented", value: "true" }), "default");
   assert.equal(sourceWord({ kind: "color", value: "#000000", fromTheme: true }), "from theme");
 });

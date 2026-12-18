@@ -107,7 +107,8 @@
 
 /* A value Ghostty supplies is drawn quietly, so the ones you set stand out. */
 .row:not(.set) .seg button.on { background: var(--fill-strong); color: var(--text); font-weight: 500; box-shadow: none; }
-.row:not(.set) .sw.on, .row:not(.set) .sw.on:hover:not(:disabled) { background: var(--fill-strong); }
+/* An unset switch that is on keeps a soft accent track, so on and off still read apart. */
+.row:not(.set) .sw.on, .row:not(.set) .sw.on:hover:not(:disabled) { background: var(--accent-soft); }
 .row:not(.set) .sw.on::before { background: var(--text); }
 .row:not(.set) .flags button.on { background: var(--fill-strong); }
 .row:not(.set) .flags button.on::before { color: var(--dim); }
