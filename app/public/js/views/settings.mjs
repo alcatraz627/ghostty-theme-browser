@@ -7,7 +7,7 @@ import { h, svgIcon, $$ } from "../dom.mjs";
 import { ICONS } from "../icons.mjs";
 import { tip } from "../keys.mjs";
 import { createControl } from "../controls.mjs";
-import { groupOptions, displayLabel, helpText, hasMoreDoc, docText, filterOptions } from "../labels.mjs";
+import { groupOptions, displayLabel, helpText, hasMoreDoc, docText, filterOptions, sourceWord } from "../labels.mjs";
 import { PREVIEW_ROW_KEYS, LIVE_CAVEAT, previewsLive, themeNameFor } from "../preview.mjs";
 import { openThemePicker } from "./dialogs.mjs";
 
@@ -131,7 +131,7 @@ export function mountSettings(app, root, { goRail }) {
     row.el.classList.toggle("set", st.isSet);
     row.dot.hidden = !st.isSet;
     row.dflt.hidden = st.isSet || !!pending;
-    row.dflt.textContent = fromTheme ? "from theme" : "default";
+    row.dflt.textContent = sourceWord({ kind: row.ctl.kind, value: st.value, fromTheme });
     const disk = s.diskValues[opt.key] ?? [];
     row.was.hidden = !pending;
     if (pending) row.was.textContent = wasText(disk);

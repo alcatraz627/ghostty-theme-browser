@@ -64,6 +64,14 @@ export function displayLabel(opt, key = opt?.key) {
   return opt?.label || humanize(key ?? "");
 }
 
+// The quiet word beside a value your file does not set. A quiet switch looks the
+// same on and off, so it also says which way it points.
+export function sourceWord({ kind, value, fromTheme }) {
+  if (fromTheme) return "from theme";
+  if (kind === "switch") return value === "true" ? "default, on" : "default, off";
+  return "default";
+}
+
 // Ghostty's documentation with the Markdown code marks removed, since the page
 // shows it as plain text.
 export function docText(opt) {

@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { groupOptions, GROUP_ORDER, displayLabel, helpText, hasMoreDoc, matchesQuery, filterOptions } from "../public/js/labels.mjs";
+import { groupOptions, GROUP_ORDER, displayLabel, helpText, hasMoreDoc, matchesQuery, filterOptions, sourceWord } from "../public/js/labels.mjs";
 import { HELP } from "../public/js/help.mjs";
 import {
   controlKind,
@@ -61,6 +61,14 @@ test("written help wins, and More appears only when the documentation adds somet
   assert.equal(hasMoreDoc({ key: "x", doc: "One sentence only." }), false);
   assert.equal(hasMoreDoc({ key: "x", doc: "One sentence. And another." }), true);
   assert.equal(hasMoreDoc({ key: "x", doc: "" }), false);
+});
+
+test("an unset switch says which way it points; other unset values say only where they come from", () => {
+  assert.equal(sourceWord({ kind: "switch", value: "true" }), "default, on");
+  assert.equal(sourceWord({ kind: "switch", value: "false" }), "default, off");
+  assert.equal(sourceWord({ kind: "switch", value: "" }), "default, off");
+  assert.equal(sourceWord({ kind: "segmented", value: "true" }), "default");
+  assert.equal(sourceWord({ kind: "color", value: "#000000", fromTheme: true }), "from theme");
 });
 
 test("every setting Ghostty has shows help a person can read", async () => {

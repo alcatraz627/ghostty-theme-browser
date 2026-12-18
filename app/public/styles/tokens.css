@@ -26,6 +26,9 @@
   --ctl-fs: 13px;
 
   --t-fast: 0.12s;
+
+  /* The edge round a color sample, so a color close to the page still shows. */
+  --swatch-ring: color-mix(in srgb, var(--text) 40%, transparent);
 }
 
 :root,

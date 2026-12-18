@@ -258,23 +258,35 @@ const BUILDERS = {
         move(e.key === "ArrowUp" ? 1 : -1);
       }
     });
+    // The box widens for long numbers, so 32000000 never runs into the buttons.
+    const fit = () => { input.style.width = `${Math.max(6, input.value.length + 2)}ch`; };
+    input.addEventListener("input", fit);
     const wrap = h("span", { class: "step" }, minus, input, plus);
     return {
       el: wrap,
       update(s) {
         if (document.activeElement !== input) input.value = s.value;
+        fit();
         setDisabled(wrap, s.disabled);
       },
     };
   },
 
   text(opt, ctx, stage) {
-    const input = h("input", { type: "text", class: "field", spellcheck: "false", "aria-label": opt.label });
+    const input = h("input", { type: "text", class: "field", spellcheck: "false", "aria-label": opt.label, placeholder: "Not set" });
     input.addEventListener("change", () => stage({ value: input.value.trim() }));
+    // A long value widens the box instead of hiding its end; CSS caps it at the column.
+    const fit = () => {
+      const long = input.value.length > 20;
+      input.style.width = long ? `${input.value.length + 3}ch` : "";
+      input.title = long ? input.value : "";
+    };
+    input.addEventListener("input", fit);
     return {
       el: input,
       update(s) {
         if (document.activeElement !== input) input.value = s.value;
+        fit();
         setDisabled(input, s.disabled);
       },
     };
