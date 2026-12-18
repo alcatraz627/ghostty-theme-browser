@@ -48,6 +48,14 @@ export function hexForPicker(value) {
   return /^#?[0-9a-fA-F]{6}$/.test(v) ? (v.startsWith("#") ? v : "#" + v).toLowerCase() : null;
 }
 
+// Width that keeps a long value fully visible, or "" to keep the CSS width.
+// padPx covers the box's own padding plus the inner editor's slack; Chrome
+// clips about 40px short of a plain n-ch box once a field has 10px padding.
+export function fitWidth(value, fitsAt, padPx) {
+  const n = String(value ?? "").length;
+  return n > fitsAt ? `calc(${n}ch + ${padPx}px)` : "";
+}
+
 export function stepFor(opt) {
   if (/opacity/.test(opt.key)) return 0.05;
   if (opt.key === "font-size" || /contrast/.test(opt.key)) return 0.5;
@@ -226,6 +234,9 @@ const BUILDERS = {
       stage({ value: picker.value });
     });
     text.addEventListener("change", () => stage({ value: text.value.trim() }));
+    // cell-foreground and long color names widen the box instead of clipping.
+    const fit = () => { text.style.width = fitWidth(text.value, 10, 4); };
+    text.addEventListener("input", fit);
     return {
       el: wrap,
       update(s) {
@@ -236,6 +247,7 @@ const BUILDERS = {
         if (hex) picker.value = hex;
         else plain.style.background = /^[a-zA-Z]+$/.test(s.value) ? s.value : "transparent";
         if (document.activeElement !== text) text.value = s.value;
+        fit();
         setDisabled(wrap, s.disabled);
       },
     };
@@ -277,9 +289,8 @@ const BUILDERS = {
     input.addEventListener("change", () => stage({ value: input.value.trim() }));
     // A long value widens the box instead of hiding its end; CSS caps it at the column.
     const fit = () => {
-      const long = input.value.length > 20;
-      input.style.width = long ? `${input.value.length + 3}ch` : "";
-      input.title = long ? input.value : "";
+      input.style.width = fitWidth(input.value, 20, 40);
+      input.title = input.style.width ? input.value : "";
     };
     input.addEventListener("input", fit);
     return {
@@ -317,6 +328,11 @@ const BUILDERS = {
   font(opt, ctx, stage) {
     const input = h("input", { type: "text", class: "field", list: "font-families", spellcheck: "false", "aria-label": opt.label });
     const more = h("span", { class: "more" });
+    const fit = () => {
+      input.style.width = fitWidth(input.value, 20, 40);
+      input.title = input.style.width ? input.value : "";
+    };
+    input.addEventListener("input", fit);
     let user = [];
     input.addEventListener("change", () => {
       const next = withFirstFont(user, input.value);
@@ -327,6 +343,7 @@ const BUILDERS = {
       update(s) {
         user = s.values;
         if (document.activeElement !== input) input.value = s.values[0] ?? s.value ?? "";
+        fit();
         const rest = Math.max(0, s.values.length - 1);
         more.textContent = rest ? `+${rest} fallback${rest === 1 ? "" : "s"} kept` : "";
         setDisabled(input, s.disabled);

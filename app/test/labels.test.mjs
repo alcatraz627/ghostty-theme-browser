@@ -7,6 +7,7 @@ import { HELP } from "../public/js/help.mjs";
 import {
   controlKind,
   hexForPicker,
+  fitWidth,
   stepNumber,
   textToList,
   listToText,
@@ -130,6 +131,14 @@ test("the hex guard offers the picker only for a value it can show", () => {
   assert.equal(hexForPicker("cell-foreground"), null);
   assert.equal(hexForPicker("#fff"), null);
   assert.equal(hexForPicker(""), null);
+});
+
+test("a long value widens its box, a short or empty one keeps the CSS width", () => {
+  assert.equal(fitWidth("JetBrainsMono Nerd Font Mono", 20, 40), "calc(28ch + 40px)");
+  assert.equal(fitWidth("cell-foreground", 10, 4), "calc(15ch + 4px)");
+  assert.equal(fitWidth("#1a1b26", 10, 4), "");
+  assert.equal(fitWidth("", 20, 40), "");
+  assert.equal(fitWidth(undefined, 20, 40), "");
 });
 
 test("flag toggle keeps every other token byte for byte", () => {
