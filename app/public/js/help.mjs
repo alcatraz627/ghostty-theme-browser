@@ -33,7 +33,7 @@ export const HELP = {
   "search-selected-background": "The highlight behind the search match you are on.",
 
   // Window surface
-  "window-padding-balance": "Where the spare space goes when a window is not an exact number of character cells. False leaves it at the bottom and right.",
+  "window-padding-balance": "Where the spare space goes when a window is not an exact number of character cells. Off leaves it at the bottom and right.",
   "window-padding-x": "Space between the text and the left and right window edges. Two numbers set each side.",
   "window-padding-y": "Space between the text and the top and bottom window edges. Two numbers set each side.",
   "window-padding-color": "What fills the padding: the background color, or the color of the nearest cell.",

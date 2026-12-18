@@ -42,9 +42,9 @@ export function mountSettings(app, root, { goRail }) {
 
   // ---- strip ----
   const chips = h("div", { class: "chips", role: "tablist", "aria-label": "Setting groups" });
-  const modBtn = h("button", { type: "button", class: "chip-toggle", id: "filter-modified", "data-tip": tip("Show settings set in the file", "filterModified"),
+  const modBtn = h("button", { type: "button", class: "chip-toggle", id: "filter-modified", "data-tip": tip("Show settings set in the file", "filterModified"), "data-tip-pos": "below",
     onclick: () => setFilter({ modified: !store.get().filters.modified }) }, h("span", { class: "dot" }), h("span", {}, "Set in file"), h("span", { class: "count" }));
-  const pendBtn = h("button", { type: "button", class: "chip-toggle", id: "filter-pending", "data-tip": tip("Show staged settings", "filterPending"),
+  const pendBtn = h("button", { type: "button", class: "chip-toggle", id: "filter-pending", "data-tip": tip("Show staged settings", "filterPending"), "data-tip-pos": "below",
     onclick: () => setFilter({ pending: !store.get().filters.pending }) }, h("span", {}, "Pending"), h("span", { class: "count" }));
   const searchInput = h("input", { type: "search", id: "search", placeholder: "Search", "aria-label": "Search settings", spellcheck: "false" });
   const search = h("div", { class: "search", "data-tip": tip("Search settings", "search"), "data-tip-pos": "below", "data-tip-align": "end" }, icon("search"), searchInput, h("kbd", {}, "/"));
@@ -100,9 +100,10 @@ export function mountSettings(app, root, { goRail }) {
       : null;
     const el = h("div", { class: "row", "data-key": opt.key, "data-group": opt.category },
       h("div", { class: "txt" },
-        h("div", { class: "head" }, dot, h("span", { class: "label" }, label), live, h("span", { class: "key" }, opt.key), opt.platform ? h("span", { class: "plat" }, opt.platform === "linux" ? "GTK and Linux" : "macOS only") : null),
-        help || more ? h("div", { class: "help" }, help, more ? " " : null, more) : null),
-      h("div", { class: "ctl" }, ctl.el, was, dflt),
+        h("div", { class: "head" }, dot, h("span", { class: "label" }, label), opt.platform ? h("span", { class: "plat" }, opt.platform === "linux" ? "GTK and Linux" : "macOS only") : null,
+          h("span", { class: "meta" }, h("span", { class: "key" }, opt.key), live, dflt, more)),
+        help ? h("div", { class: "help" }, help) : null),
+      h("div", { class: "ctl" }, ctl.el, was),
       act, note, doc);
     act.addEventListener("click", () => (staging.has(opt.key) ? staging.revert(opt.key) : app.stage(opt.key, { unset: true })));
     const row = { opt, el, ctl, was, dflt, dot, act, note, live };
@@ -179,7 +180,7 @@ export function mountSettings(app, root, { goRail }) {
     list.replaceChildren();
     chips.replaceChildren();
     for (const g of groups) {
-      const sec = h("section", { "data-group": g.name, id: `g-${slug(g.name)}` }, h("h2", {}, g.name), ...g.options.map(buildRow));
+      const sec = h("section", { "data-group": g.name, id: `g-${slug(g.name)}` }, h("h2", {}, g.name), h("div", { class: "group-card" }, ...g.options.map(buildRow)));
       sections.set(g.name, sec);
       list.append(sec);
       chips.append(h("button", { type: "button", role: "tab", "data-group": g.name, tabindex: "-1", "data-tip": tip(`${g.name}, ${g.options.length} settings`, "arrows"), onclick: () => jump(g.name) }, g.name));

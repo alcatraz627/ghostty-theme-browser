@@ -1,66 +1,83 @@
-/* Every color, radius, shadow and size the page uses. Nothing else in the style
-   sheets names a color; they read these. The dark set keeps the Tokyo-Night tint.
+/* Every color, radius, shadow, spacing step, control height and type size.
+   Nothing else in the style sheets names a color, radius in px, or shadow.
+   The dark set keeps the Tokyo-Night tint; light is its daylight counterpart.
    js/boot.js sets data-theme from the person's saved choice, else the OS. */
 
 :root {
   --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --fs-xs: 11px;
-  --fs-sm: 12.5px;
+  /* Three text sizes */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
   --fs-base: 14px;
 
-  --r-s: 6px;
-  --r-m: 10px;
-  --r-l: 14px;
-  --r-pill: 99px;
-  --r-round: 50%;
+  /* Two radii, plus circular indicators and switch tracks */
+  --r-ctl: 6px;
+  --r-panel: 10px;
+  --r-round: 999px;
 
-  --gap-s: 6px;
-  --gap-m: 12px;
-  --gap-l: 20px;
-  --rail-w: 408px;
-  --list-w: 800px;
+  /* Spacing scale in steps of 4 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
 
+  /* One control height */
   --ctl-h: 28px;
-  --ctl-fs: 13px;
+
+  /* Window grid */
+  --shell-max: 1440px;
+  --gutter: var(--sp-6);
+  --col-gap: var(--sp-4);
+  --rail-w: 400px;
 
   --t-fast: 0.12s;
-
-  /* The edge round a color sample, so a color close to the page still shows. */
-  --swatch-ring: color-mix(in srgb, var(--text) 40%, transparent);
 }
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #16161e;
+  --bg: #15161e;
   --panel: #1a1b26;
-  --surface: #1e202e;
-  --elev: #24283b;
-  --line: #2a2e42;
-  --text: #c0caf5;
-  --dim: #959dc0;
+  --elev: #222536;
+  --line: #292d42;
+  --line-strong: #3c4261;
+
+  --text: #c8d2f8;
+  --dim: #9aa3c7;
   --accent: #7aa2f7;
   --on-accent: #11131c;
   --ok: #9ece6a;
   --warn: #e0af68;
   --err: #f7768e;
 
-  --fill: rgba(255, 255, 255, 0.06);
-  --fill-strong: rgba(255, 255, 255, 0.1);
-  --hover: rgba(122, 162, 247, 0.07);
-  --hover-line: rgba(122, 162, 247, 0.28);
-  --accent-soft: rgba(122, 162, 247, 0.18);
+  /* Unified interactive states: rest, hover, chosen, focused */
+  --ctl-bg: #202334;
+  --ctl-bg-strong: #2d324a;
+  --state-hover: #282c42;
+  --state-row-hover: rgba(122, 162, 247, 0.05);
+  --state-pending-bg: rgba(122, 162, 247, 0.08);
+  --state-chosen-bg: #25304d;
+  --state-chosen-line: #4966a8;
+  --state-chosen-text: #dce6ff;
+  --focus-ring: #7aa2f7;
+
   --add-bg: rgba(158, 206, 106, 0.13);
   --del-bg: rgba(247, 118, 142, 0.13);
-  --scrim: rgba(8, 9, 14, 0.6);
+  --scrim: rgba(8, 9, 14, 0.62);
+  --scroll-thumb: rgba(200, 210, 248, 0.18);
 
-  --tip-bg: #dfe3f5;
-  --tip-ink: #16161e;
+  --tip-bg: #e2e6f7;
+  --tip-ink: #15161e;
 
-  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 12px rgba(0, 0, 0, 0.3);
-  --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-card: none;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-pend: inset 3px 0 0 #7aa2f7;
+  --shadow-mark: inset 0 0 0 1px #7aa2f7;
+  --shadow-swatch: inset 0 0 0 1px rgba(200, 210, 248, 0.36);
 
   --syn-key: var(--ok);
   --syn-val: var(--warn);
@@ -69,31 +86,46 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eceef5;
-  --panel: #f6f7fb;
-  --surface: #ffffff;
+  --bg: #eef0f6;
+  --panel: #ffffff;
   --elev: #ffffff;
-  --line: #d9dce8;
-  --text: #272a3a;
-  --dim: #555c78;
-  --accent: #2756c4;
+  --line: #d8dce8;
+  --line-strong: #b8c0d4;
+
+  --text: #1f2333;
+  --dim: #505772;
+  --accent: #2451bd;
   --on-accent: #ffffff;
-  --ok: #36701a;
-  --warn: #8c5200;
-  --err: #b6304a;
+  --ok: #286414;
+  --warn: #854d00;
+  --err: #b52440;
 
-  --fill: rgba(30, 45, 110, 0.06);
-  --fill-strong: rgba(30, 45, 110, 0.1);
-  --hover: rgba(47, 95, 208, 0.06);
-  --hover-line: rgba(47, 95, 208, 0.26);
-  --accent-soft: rgba(47, 95, 208, 0.14);
-  --add-bg: rgba(63, 122, 26, 0.12);
-  --del-bg: rgba(196, 54, 79, 0.11);
-  --scrim: rgba(30, 36, 60, 0.4);
+  /* Unified interactive states: rest, hover, chosen, focused */
+  --ctl-bg: #f3f5fa;
+  --ctl-bg-strong: #dfe4f1;
+  --state-hover: #e7ebf5;
+  --state-row-hover: rgba(36, 81, 189, 0.04);
+  --state-pending-bg: rgba(36, 81, 189, 0.06);
+  --state-chosen-bg: #e2eafb;
+  --state-chosen-line: #8ba8e8;
+  --state-chosen-text: #1b3d91;
+  --focus-ring: #2451bd;
 
-  --tip-bg: #272a3a;
+  --add-bg: rgba(40, 100, 20, 0.1);
+  --del-bg: rgba(181, 36, 64, 0.1);
+  --scrim: rgba(25, 30, 50, 0.4);
+  --scroll-thumb: rgba(31, 35, 51, 0.2);
+
+  --tip-bg: #1f2333;
   --tip-ink: #f6f7fb;
 
-  --shadow-1: 0 1px 2px rgba(30, 40, 80, 0.08), 0 2px 12px rgba(30, 40, 80, 0.07);
-  --shadow-pop: 0 8px 28px rgba(40, 50, 90, 0.2);
+  --shadow-card: 0 1px 2px rgba(31, 35, 51, 0.04);
+  --shadow-pop: 0 8px 24px rgba(31, 35, 51, 0.16);
+  --shadow-pend: inset 3px 0 0 #2451bd;
+  --shadow-mark: inset 0 0 0 1px #2451bd;
+  --shadow-swatch: inset 0 0 0 1px rgba(31, 35, 51, 0.28);
+
+  --syn-key: var(--ok);
+  --syn-val: var(--warn);
+  --syn-com: var(--dim);
 }

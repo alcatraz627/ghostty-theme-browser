@@ -126,6 +126,29 @@ export function flagClick(userValue, defaultValue, flag) {
   return toggleFlag(userValue ?? "", flag, !flagShown(userValue, defaultValue, flag));
 }
 
+const VALUE_LABELS = {
+  true: "On",
+  false: "Off",
+  block_hollow: "Hollow block",
+  macos: "macOS",
+  gtk: "GTK",
+  x11: "X11",
+  wayland: "Wayland",
+  "ssh-env": "SSH env",
+  "ssh-terminfo": "SSH terminfo",
+  srgb: "sRGB",
+  "display-p3": "Display P3",
+};
+
+// Plain words for choice controls; exact Ghostty values stay in data-value and staged state.
+export function formatValue(value) {
+  const raw = String(value ?? "");
+  if (Object.hasOwn(VALUE_LABELS, raw)) return VALUE_LABELS[raw];
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(raw)) return raw;
+  const words = raw.replace(/[_-]+/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 // DOM builders start here.
 
 const press = (label) => tip(label, "press");
@@ -166,7 +189,8 @@ const BUILDERS = {
   segmented(opt, ctx, stage) {
     const wrap = h("span", { class: "seg", role: "group", "aria-label": opt.label });
     const btns = (opt.enumValues ?? []).map((v) => {
-      const b = h("button", { type: "button", "data-value": v, "data-tip": press(`Set to ${v}`) }, v);
+      const label = formatValue(v);
+      const b = h("button", { type: "button", "data-value": v, "data-tip": press(`Set to ${label}`) }, label);
       b.addEventListener("click", () => stage({ value: v }));
       wrap.append(b);
       return b;
@@ -189,7 +213,7 @@ const BUILDERS = {
         const vals = [...(opt.enumValues ?? [])];
         if (s.value && !vals.includes(s.value)) vals.unshift(s.value);
         if (sel.dataset.sig !== vals.join("\u0000")) {
-          sel.replaceChildren(...vals.map((v) => h("option", { value: v }, v)));
+          sel.replaceChildren(...vals.map((v) => h("option", { value: v }, formatValue(v))));
           sel.dataset.sig = vals.join("\u0000");
         }
         sel.value = s.value;
@@ -201,7 +225,8 @@ const BUILDERS = {
   flags(opt, ctx, stage) {
     const wrap = h("span", { class: "flags", role: "group", "aria-label": opt.label });
     const btns = (opt.flags ?? []).map((f) => {
-      const b = h("button", { type: "button", "data-flag": f, "data-tip": press(`Toggle ${f}`) }, f);
+      const label = formatValue(f);
+      const b = h("button", { type: "button", "data-flag": f, "data-tip": press(`Toggle ${label}`) }, label);
       wrap.append(b);
       return b;
     });

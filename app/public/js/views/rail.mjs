@@ -92,7 +92,7 @@ export function mountRail(app, host, { goHistory }) {
   const { store, staging } = app;
 
   const variantBtn = (v, label) =>
-    h("button", { type: "button", "data-variant": v, "data-tip": tip(`Preview the ${v} side`, "variant"), onclick: () => store.set({ variant: v }) }, label);
+    h("button", { type: "button", "data-variant": v, "data-tip": tip(`Preview the ${v} side`, "variant"), "data-tip-pos": "below", "data-tip-align": "end", onclick: () => store.set({ variant: v }) }, label);
   const toggle = h("span", { class: "seg", role: "group", "aria-label": "Preview appearance" }, variantBtn("light", "Light"), variantBtn("dark", "Dark"));
   const previewName = h("span", { class: "pv-name" });
   const diskName = h("span", { class: "pv-name" });
