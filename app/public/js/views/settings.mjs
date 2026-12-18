@@ -20,7 +20,7 @@ export function wasText(diskVals) {
   if (!diskVals?.length) return "was default";
   if (diskVals.length > 1) return `was ${diskVals.length} items`;
   const v = diskVals[0];
-  return `was ${v.length > 26 ? v.slice(0, 25) + "…" : v}`;
+  return `was ${v}`;
 }
 
 // What a row shows: the value the pending set and the file add up to.
@@ -51,7 +51,7 @@ export function mountSettings(app, root, { goRail }) {
   const strip = h("div", { class: "strip" }, chips, h("div", { class: "tools" }, modBtn, pendBtn, search));
 
   // ---- list and pill ----
-  const list = h("div", { class: "list", id: "settings-list" }, h("div", { class: "empty" }, "Loading settings…"));
+  const list = h("div", { class: "list", id: "settings-list" }, h("div", { class: "empty" }, "Loading settings"));
   const empty = h("div", { class: "empty", hidden: true }, "No settings match.");
   const countEl = h("b", { id: "pill-count" });
   const stateEl = h("span", { class: "state", id: "pill-state" });
@@ -119,7 +119,7 @@ export function mountSettings(app, root, { goRail }) {
     const st = rowState(opt, { diskValues: s.diskValues, pending, readOnly: s.readOnly });
     // A color the file leaves unset comes from the theme, so show that color.
     let fromTheme = false;
-    if (opt.type === "color" && !st.isSet) {
+    if (row.ctl.kind === "color" && !st.isSet) {
       const themed = app.themeColors(themeNameFor(staging.effective(s.diskValues), s.variant))?.[opt.key];
       if (themed) {
         st.value = themed.startsWith("#") || !/^[0-9a-fA-F]{6}$/.test(themed) ? themed : `#${themed}`;
@@ -237,6 +237,8 @@ export function mountSettings(app, root, { goRail }) {
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", String(on));
       b.tabIndex = on ? 0 : -1;
+      // a narrow window shows the groups on one line that slides
+      if (on) chips.scrollTo({ left: b.offsetLeft - (chips.clientWidth - b.offsetWidth) / 2 });
     }
     if (store.get().group !== name) store.set({ group: name });
   }

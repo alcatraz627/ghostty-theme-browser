@@ -31,7 +31,7 @@ export function mountRaw(app, root, { goHistory }) {
   let lintTimer = null;
   let lintSeq = 0;
 
-  const status = h("span", { class: "status", id: "lint-status" }, "Checking…");
+  const status = h("span", { class: "status", id: "lint-status" }, "Checking");
   const note = h("span", { class: "status", id: "raw-note" });
   const saveBtn = h("button", { type: "button", class: "btn solid", id: "raw-save", onclick: () => save() }, icon("check"), h("span", {}, "Save"));
   const hl = h("pre", { class: "raw-hl", "aria-hidden": "true" });
@@ -73,7 +73,7 @@ export function mountRaw(app, root, { goHistory }) {
   async function lintNow() {
     const seq = ++lintSeq;
     status.className = "status";
-    status.textContent = "Checking…";
+    status.textContent = "Checking";
     try {
       const { data: r } = await app.api.post("/api/lint", { content: withEol(ta.value, base.eol) });
       if (seq !== lintSeq) return;

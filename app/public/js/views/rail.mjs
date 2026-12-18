@@ -50,7 +50,7 @@ function verdictNode(app, s) {
     case "error":
       return h("div", { class: "verdict bad" }, icon("alert"), h("span", {}, v.message));
     default:
-      return h("div", { class: "verdict" }, h("span", {}, "Checking with Ghostty…"));
+      return h("div", { class: "verdict" }, h("span", {}, "Checking with Ghostty"));
   }
 }
 
@@ -143,7 +143,7 @@ export function mountRail(app, host, { goHistory }) {
           h("div", { class: "acts" }, h("button", { type: "button", class: "btn", id: "review-new", "data-tip": tip("Take the new file as the base and keep your changes", "press"), onclick: () => app.reviewOnNewFile() }, icon("refresh"), h("span", {}, "Review on the new file")))
         );
       } else {
-        node.append(rows.length ? diffNode(rows) : h("p", { class: "none" }, "Checking the change…"));
+        node.append(rows.length ? diffNode(rows) : h("p", { class: "none" }, "Checking the change"));
       }
       if (!stale) node.append(verdictNode(app, s));
       panelHost.append(node);
@@ -156,8 +156,6 @@ export function mountRail(app, host, { goHistory }) {
       shownReceipt = s.receipt;
     } else {
       shownReceipt = null;
-      panelHost.append(h("div", { class: "panel", id: "diff-panel" }, h("h3", {}, "Pending changes", h("span", { class: "cnt" }, "0")),
-        h("p", { class: "none" }, "Nothing is staged. A change you make shows here as a diff, checked by Ghostty, before anything is written.")));
     }
   }
 

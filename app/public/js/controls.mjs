@@ -14,11 +14,17 @@ import { tip } from "./keys.mjs";
 import { h } from "./dom.mjs";
 import { themeNameFor, themeSides } from "./preview.mjs";
 
+// Yes-or-no settings that Ghostty treats as on when the file says nothing.
+const ON_WHEN_UNSET = new Set(["cursor-style-blink"]);
+const isYesNo = (opt) => opt.type === "enum" && opt.enumValues?.length === 2 && opt.enumValues.every((v) => v === "true" || v === "false");
+
 // Which control draws this option. current is the effective value, so a value
 // the schema does not list still gets a control that can show it.
 export function controlKind(opt, current = "") {
   if (opt.key === "theme") return "theme";
   if (opt.key === "font-family") return "font";
+  if (isYesNo(opt) && ["", "true", "false"].includes(current)) return "switch";
+  if (opt.type === "string" && /-(foreground|background)$/.test(opt.key)) return "color";
   switch (opt.type) {
     case "boolean":
       return current === "" || current === "true" || current === "false" ? "switch" : "text";
@@ -178,7 +184,7 @@ const BUILDERS = {
     return {
       el: b,
       update(s) {
-        const on = s.value === "true";
+        const on = s.value === "true" || (s.value === "" && ON_WHEN_UNSET.has(opt.key));
         b.classList.toggle("on", on);
         b.setAttribute("aria-checked", String(on));
         setDisabled(b, s.disabled);

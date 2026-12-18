@@ -136,9 +136,11 @@
 }
 .chips {
   display: flex;
-  flex-wrap: wrap;
+  position: relative;
   align-items: center;
-  gap: var(--sp-1) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
   flex: 1;
   min-width: 0;
 }
@@ -154,17 +156,27 @@
   font-size: var(--fs-xs);
   font-weight: 500;
   white-space: nowrap;
+  flex: none;
   transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
 .chips button:hover {
   background: var(--state-hover);
   color: var(--text);
 }
+/* underlined, so it reads as a place on the page and not as another screen */
 .chips button.on {
-  background: var(--state-chosen-bg);
-  border-color: var(--state-chosen-line);
-  color: var(--state-chosen-text);
+  color: var(--text);
   font-weight: 600;
+}
+.chips button.on::before {
+  content: "";
+  position: absolute;
+  left: var(--sp-2);
+  right: var(--sp-2);
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--r-round);
+  background: var(--accent);
 }
 .chips button.has::after {
   content: "";
@@ -263,6 +275,8 @@
   overflow-x: hidden;
   position: relative;
   padding: var(--sp-5) var(--sp-1) var(--sp-6) 0;
+  /* rows fade out under the strip instead of being sliced by it */
+  mask-image: linear-gradient(to bottom, transparent, black var(--sp-4));
 }
 .list {
   width: 100%;
@@ -372,7 +386,9 @@
   color: var(--dim);
   display: inline-flex;
   align-items: center;
-  opacity: 0.65;
+  /* last on its line, so the place it keeps while hidden leaves no gap */
+  order: 2;
+  opacity: 0;
   transition: opacity var(--t-fast);
 }
 .row:hover .live,
@@ -495,7 +511,8 @@
   flex-wrap: wrap;
   gap: var(--sp-2) var(--sp-3);
   padding: var(--sp-2) var(--sp-3);
-  background: var(--ctl-bg);
+  background: color-mix(in oklch, var(--warn) 7%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent);
   border-radius: var(--r-ctl);
 }
 .row .note .btn {
@@ -709,7 +726,7 @@
 }
 .swatch .picker::-webkit-color-swatch-wrapper { padding: 0; }
 .swatch .picker::-webkit-color-swatch {
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--text) 38%, transparent);
   border-radius: var(--r-ctl);
 }
 .swatch .plain-swatch {
@@ -1293,12 +1310,10 @@ dialog.dlg .acts { justify-content: flex-end; margin-top: var(--sp-4); }
     --col-gap: var(--sp-4);
     --rail-w: 288px;
   }
-  .strip {
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-  }
-  .chips { flex: 1 1 100%; }
-  .tools { flex-wrap: wrap; }
+  .strip { gap: var(--sp-2); }
+  .chips { mask-image: linear-gradient(to right, black calc(100% - var(--sp-6)), transparent); }
+  .search { width: 104px; }
+  .search kbd { display: none; }
   .row {
     grid-template-columns: minmax(0, 1fr) var(--ctl-h);
     padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);

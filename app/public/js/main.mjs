@@ -23,10 +23,10 @@ function readToken() {
   }
 }
 
-// "/Users/me/.config/ghostty/config" shows as ".../ghostty/config".
+// "/Users/me/.config/ghostty/config" shows as "ghostty/config"; the whole path is its tooltip.
 export function shortPath(p) {
   const parts = String(p).split("/").filter(Boolean);
-  return parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : p;
+  return parts.length > 2 ? parts.slice(-2).join("/") : p;
 }
 
 const app = createApp({ token: readToken() });
